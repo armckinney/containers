@@ -2,7 +2,7 @@
   "id": "databricks-mcp",
   "version": "1.0.0",
   "name": "Databricks MCP",
-  "description": "Installs the modern Go Databricks CLI (v0.200+) and uv/uvx for running Databricks MCP proxies such as uc-mcp-proxy inside Dev Containers.",
+  "description": "Installs the modern Go Databricks CLI (v0.200+) and databricks-mcp-proxy for connecting coding agents to Databricks-hosted MCP servers inside Dev Containers.",
   "documentationURL": "https://github.com/armckinney/containers/blob/main/features/src/databricks-mcp",
   "options": {
     "databricksCliVersion": {
@@ -13,22 +13,16 @@
       "default": "latest",
       "description": "Version of the modern Go Databricks CLI (v0.200+) to install (e.g., 'latest' or '1.31.0')."
     },
-    "uvVersion": {
+    "databricksMcpProxyVersion": {
       "type": "string",
       "proposals": [
         "latest"
       ],
       "default": "latest",
-      "description": "Version of uv/uvx to install (e.g., 'latest' or '0.13.17')."
-    },
-    "preinstallUcMcpProxy": {
-      "type": "boolean",
-      "default": false,
-      "description": "When true, pre-installs uc-mcp-proxy via 'uv tool install' and warms the uv cache so first MCP startup is instant."
+      "description": "Version of armckinney/databricks-mcp-proxy to install (e.g., 'latest' or '0.1.0')."
     }
   },
   "installsAfter": [
     "ghcr.io/devcontainers/features/common-utils"
   ]
 }
-

@@ -87,8 +87,7 @@ Below is the configuration matrix for features in `features/src/`:
 | `gyrus` | `version` | `latest` | Target release version of the Gyrus Context Plane CLI. |
 | `databricks` | `version` | `latest` | Databricks CLI version to install. |
 | `databricks-mcp` | `databricksCliVersion` | `latest` | Modern Go Databricks CLI (v0.200+) version to install. |
-| | `uvVersion` | `latest` | `uv` / `uvx` version to install. |
-| | `preinstallUcMcpProxy` | `false` | Pre-installs `uc-mcp-proxy` via `uv tool install` and warms the `uv` cache for `_REMOTE_USER`. |
+| | `databricksMcpProxyVersion` | `latest` | `armckinney/databricks-mcp-proxy` Go binary version to install. |
 | `docker-in-docker` | `version` | `latest` | Docker engine version inside container. |
 | | `moby` | `true` | Use Moby open-source engine distribution. |
 | `vscode-customizations` | `settings` | `{}` | JSON overrides to inject into container `.vscode/settings.json`. |

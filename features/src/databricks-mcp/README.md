@@ -1,6 +1,6 @@
 # Databricks MCP (`databricks-mcp`)
 
-Installs the modern Go **Databricks CLI** (v0.200+) and **`uv` / `uvx`** system-wide into `/usr/local/bin` so AI agents and Databricks MCP proxies such as `uc-mcp-proxy` work out of the box inside Dev Containers on `linux/amd64` and `linux/arm64` (for both `root` and non-root `_REMOTE_USER`).
+Installs the modern Go **Databricks CLI** (v0.200+) and **[`databricks-mcp-proxy`](https://github.com/armckinney/databricks-mcp-proxy)** system-wide into `/usr/local/bin` so coding agents can connect to any Databricks-hosted MCP server (Unity Gateway managed MCP services, custom Databricks Apps, workspace MCP paths, or local UC OSS) inside Dev Containers on `linux/amd64` and `linux/arm64`—with zero Python/`uv` dependencies.
 
 ## Example `devcontainer.json` Usage
 
@@ -10,8 +10,7 @@ Installs the modern Go **Databricks CLI** (v0.200+) and **`uv` / `uvx`** system-
   "features": {
     "https://github.com/armckinney/containers/releases/latest/download/devcontainer-feature-databricks-mcp.tgz": {
       "databricksCliVersion": "latest",
-      "uvVersion": "latest",
-      "preinstallUcMcpProxy": true
+      "databricksMcpProxyVersion": "latest"
     }
   }
 }
@@ -22,12 +21,11 @@ Installs the modern Go **Databricks CLI** (v0.200+) and **`uv` / `uvx`** system-
 | Option | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `databricksCliVersion` | `string` | `"latest"` | Version of the modern Go Databricks CLI (v0.200+) to install (e.g., `"latest"`, `"1.31.0"`). |
-| `uvVersion` | `string` | `"latest"` | Version of `uv` / `uvx` to install (e.g., `"latest"`, `"0.13.17"`). |
-| `preinstallUcMcpProxy` | `boolean` | `false` | When `true`, pre-installs `uc-mcp-proxy` via `uv tool install` and warms the `uv` cache for `_REMOTE_USER` so first MCP startup is instant. |
+| `databricksMcpProxyVersion` | `string` | `"latest"` | Version of [`armckinney/databricks-mcp-proxy`](https://github.com/armckinney/databricks-mcp-proxy) to install (e.g., `"latest"`, `"0.1.0"`). |
 
 ## Sharing Databricks CLI OAuth Sessions
 
-You can either reuse your host Databricks CLI OAuth session or authenticate directly inside the container:
+You can either reuse your host Databricks CLI OAuth session or authenticate directly inside the container (or provide Databricks Unified Auth environment variables such as OAuth M2M / PAT):
 
 ### Option 1: Mount Host `~/.databrickscfg` and `~/.databricks`
 
@@ -62,21 +60,19 @@ Forward port `8020` in `devcontainer.json` for the Databricks CLI OAuth callback
 }
 ```
 
-## Example MCP Proxy Command
-
-With `uc-mcp-proxy` via `uvx` (or directly via `uc-mcp-proxy` when `preinstallUcMcpProxy` is `true`):
+## Example MCP Proxy Commands
 
 ```bash
-uvx uc-mcp-proxy --url https://<your-workspace>/api/2.0/mcp/functions/<catalog>/<schema> --profile <profile>
+# Managed Unity Gateway MCP service (e.g., Unity Ontology / Genie One)
+databricks-mcp-proxy serve --service system.ai.genie_one_mcp
+
+# Custom MCP server hosted on a Databricks App
+databricks-mcp-proxy serve --app my-mcp-app --app-path /mcp
 ```
 
 ## Verify Installation
 
 ```bash
 databricks --version
-uv --version
-uvx --version
-# When preinstallUcMcpProxy is true:
-uc-mcp-proxy --help
+databricks-mcp-proxy version
 ```
-

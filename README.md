@@ -59,7 +59,7 @@ For detailed documentation, configuration options, and release assets, see [feat
 | OpenAI Codex | `codex` | Installs the Codex CLI and VS Code extension, mounts host Codex configuration, and supports optional instruction and skills links | [features/src/codex](features/src/codex) |
 | GitHub Copilot | `copilot` | Installs GitHub Copilot CLI, mounts host config, and sets up VS Code extensions with optional agent rules mapping | [features/src/copilot](features/src/copilot) |
 | Databricks | `databricks` | Installs the Databricks CLI, mounts host credentials (`~/.databrickscfg`), and configures VS Code extensions | [features/src/databricks](features/src/databricks) |
-| Databricks MCP | `databricks-mcp` | Installs the modern Go Databricks CLI (v0.200+) and `uv`/`uvx`, with optional `uc-mcp-proxy` pre-installation for MCP workflows | [features/src/databricks-mcp](features/src/databricks-mcp) |
+| Databricks MCP | `databricks-mcp` | Installs the modern Go Databricks CLI (v0.200+) and `databricks-mcp-proxy` for zero-Python Databricks MCP workflows | [features/src/databricks-mcp](features/src/databricks-mcp) |
 | Docker-in-Docker | `docker-in-docker` | Enables running Docker inside the container using privileged mode | [features/src/docker-in-docker](features/src/docker-in-docker) |
 | Gyrus | `gyrus` | Installs the Gyrus CLI, a local-first memory and context engine for developers and AI agents | [features/src/gyrus](features/src/gyrus) |
 | VS Code Customizations | `vscode-customizations` | Applies standardized VS Code settings and extension recommendations | [features/src/vscode-customizations](features/src/vscode-customizations) |

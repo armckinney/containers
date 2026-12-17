@@ -197,7 +197,7 @@ databricks --version
 
 ## Databricks MCP
 
-Installs the modern Go Databricks CLI (v0.200+) and `uv` / `uvx` system-wide into `/usr/local/bin` for running Databricks MCP proxies such as `uc-mcp-proxy` inside Dev Containers (supports `linux/amd64` and `linux/arm64`, both `root` and non-root `_REMOTE_USER`).
+Installs the modern Go Databricks CLI (v0.200+) and `databricks-mcp-proxy` system-wide into `/usr/local/bin` for connecting coding agents to Databricks-hosted MCP servers inside Dev Containers (supports `linux/amd64` and `linux/arm64`, both `root` and non-root `_REMOTE_USER`).
 
 ### Usage
 
@@ -206,8 +206,7 @@ Installs the modern Go Databricks CLI (v0.200+) and `uv` / `uvx` system-wide int
   "features": {
     "https://github.com/armckinney/containers/releases/latest/download/devcontainer-feature-databricks-mcp.tgz": {
       "databricksCliVersion": "latest", // Optional: Go CLI version (v0.200+); defaults to latest
-      "uvVersion": "latest", // Optional: uv/uvx version; defaults to latest
-      "preinstallUcMcpProxy": false // Optional: pre-install uc-mcp-proxy and warm uv cache
+      "databricksMcpProxyVersion": "latest" // Optional: databricks-mcp-proxy version; defaults to latest
     }
   }
 }
@@ -216,22 +215,20 @@ Installs the modern Go Databricks CLI (v0.200+) and `uv` / `uvx` system-wide int
 ### Options
 
 - `databricksCliVersion` (optional): Version of the modern Go Databricks CLI (v0.200+) to install (e.g., `"latest"`, `"1.31.0"`). Defaults to `"latest"`.
-- `uvVersion` (optional): Version of `uv` / `uvx` to install (e.g., `"latest"`, `"0.13.17"`). Defaults to `"latest"`.
-- `preinstallUcMcpProxy` (optional): When `true`, pre-installs `uc-mcp-proxy` via `uv tool install` and warms the `uv` cache for `_REMOTE_USER`. Defaults to `false`.
+- `databricksMcpProxyVersion` (optional): Version of `armckinney/databricks-mcp-proxy` to install (e.g., `"latest"`, `"0.1.0"`). Defaults to `"latest"`.
 
 ### Features
 
 - Modern Go Databricks CLI (v0.200+) installed at `/usr/local/bin/databricks`
-- `uv` and `uvx` installed at `/usr/local/bin/uv` and `/usr/local/bin/uvx`
-- Optional `uc-mcp-proxy` pre-installation at `/usr/local/bin/uc-mcp-proxy` with warmed `uv` cache
+- Static Go `databricks-mcp-proxy` binary installed at `/usr/local/bin/databricks-mcp-proxy` with SHA256 verification
+- Zero Python / `uv` / `uvx` runtime dependencies
 - Supports minimal Debian/Ubuntu and Alpine base images on `linux/amd64` and `linux/arm64`
 
 ### Verify Installation
 
 ```bash
 databricks --version
-uv --version
-uvx --version
+databricks-mcp-proxy version
 ```
 
 ---
