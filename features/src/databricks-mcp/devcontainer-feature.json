@@ -1,0 +1,53 @@
+{
+  "id": "databricks-mcp",
+  "version": "1.0.0",
+  "name": "Databricks MCP",
+  "description": "Installs the modern Go Databricks CLI (v0.200+) and databricks-mcp-proxy for connecting coding agents to Databricks-hosted MCP servers inside Dev Containers.",
+  "documentationURL": "https://github.com/armckinney/containers/blob/main/features/src/databricks-mcp",
+  "options": {
+    "databricksCliVersion": {
+      "type": "string",
+      "proposals": [
+        "latest"
+      ],
+      "default": "latest",
+      "description": "Version of the modern Go Databricks CLI (v0.200+) to install (e.g., 'latest' or '1.31.0')."
+    },
+    "databricksMcpProxyVersion": {
+      "type": "string",
+      "proposals": [
+        "latest"
+      ],
+      "default": "latest",
+      "description": "Version of armckinney/databricks-mcp-proxy to install (e.g., 'latest' or '0.1.0')."
+    }
+  },
+  "installsAfter": [
+    "ghcr.io/devcontainers/features/common-utils"
+  ],
+  "mounts": [
+    {
+      "source": "${localEnv:HOME}/.databrickscfg",
+      "target": "/root/.databrickscfg",
+      "type": "bind"
+    },
+    {
+      "source": "${localEnv:HOME}/.databricks",
+      "target": "/root/.databricks",
+      "type": "bind"
+    }
+  ],
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "remote.portsAttributes": {
+          "8020": {
+            "label": "Databricks OAuth",
+            "onAutoForward": "silent",
+            "requireLocalPort": true
+          }
+        }
+      }
+    }
+  }
+}

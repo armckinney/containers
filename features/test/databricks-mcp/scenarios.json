@@ -1,0 +1,18 @@
+{
+  "pinned_versions": {
+    "image": "ubuntu:24.04",
+    "features": {
+      "databricks-mcp": {
+        "databricksCliVersion": "1.31.0",
+        "databricksMcpProxyVersion": "0.1.0"
+      }
+    }
+  },
+  "non_root_user": {
+    "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+    "remoteUser": "vscode",
+    "features": {
+      "databricks-mcp": {}
+    }
+  }
+}

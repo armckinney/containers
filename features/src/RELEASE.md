@@ -9,6 +9,7 @@ This release contains devcontainer features that can be consumed from other repo
 - [Antigravity Remote Control](#antigravity-remote-control)
 - [Claude Code](#claude-code)
 - [Databricks](#databricks)
+- [Databricks MCP](#databricks-mcp)
 - [Docker-in-Docker](#docker-in-docker)
 - [GitHub Copilot](#github-copilot)
 - [OpenAI Codex](#openai-codex)
@@ -194,6 +195,44 @@ databricks --version
 
 ---
 
+## Databricks MCP
+
+Installs the modern Go Databricks CLI (v0.200+) and `databricks-mcp-proxy` system-wide into `/usr/local/bin` for connecting coding agents to Databricks-hosted MCP servers inside Dev Containers (supports `linux/amd64` and `linux/arm64`, both `root` and non-root `_REMOTE_USER`).
+
+### Usage
+
+```jsonc
+{
+  "features": {
+    "https://github.com/armckinney/containers/releases/latest/download/devcontainer-feature-databricks-mcp.tgz": {
+      "databricksCliVersion": "latest", // Optional: Go CLI version (v0.200+); defaults to latest
+      "databricksMcpProxyVersion": "latest" // Optional: databricks-mcp-proxy version; defaults to latest
+    }
+  }
+}
+```
+
+### Options
+
+- `databricksCliVersion` (optional): Version of the modern Go Databricks CLI (v0.200+) to install (e.g., `"latest"`, `"1.31.0"`). Defaults to `"latest"`.
+- `databricksMcpProxyVersion` (optional): Version of `armckinney/databricks-mcp-proxy` to install (e.g., `"latest"`, `"0.1.0"`). Defaults to `"latest"`.
+
+### Features
+
+- Modern Go Databricks CLI (v0.200+) installed at `/usr/local/bin/databricks`
+- Static Go `databricks-mcp-proxy` binary installed at `/usr/local/bin/databricks-mcp-proxy` with SHA256 verification
+- Zero Python / `uv` / `uvx` runtime dependencies
+- Supports minimal Debian/Ubuntu and Alpine base images on `linux/amd64` and `linux/arm64`
+
+### Verify Installation
+
+```bash
+databricks --version
+databricks-mcp-proxy version
+```
+
+---
+
 ## Docker-in-Docker
 
 Installs Docker inside the container using privileged mode. Allows running Docker commands from within the container.
@@ -359,4 +398,5 @@ Applies standardized VS Code settings and extension recommendations for a consis
 - [VS Code Docker Extension](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-docker)
 - [Databricks CLI Documentation](https://docs.databricks.com/en/dev-tools/cli/index.html)
 - [Databricks VS Code Extension](https://marketplace.visualstudio.com/items?itemName=databricks.databricks)
+- [Astral uv Documentation](https://docs.astral.sh/uv/)
 - [Gyrus Repository](https://github.com/armckinney/gyrus)

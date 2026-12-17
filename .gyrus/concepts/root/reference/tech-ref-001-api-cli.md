@@ -2,11 +2,11 @@
 title: Automation CLI & Dev Container Features Reference
 id: tech-ref-001-api-cli
 type: technical-reference
-format: ""
+format: markdown
 category: technical
-version: 1
+version: 2
 status: active
-last_updated: 2026-10-20T03:58:31Z
+last_updated: 2026-12-17T00:44:54Z
 last_modified_by: ""
 tenant: root
 tags:
@@ -46,7 +46,7 @@ The repository includes a top-level `Makefile` providing standard targets:
   make test-feature FEATURE=copilot
   ```
 * **Parameters:**
-  * `FEATURE` (Required): Name of feature under `features/src/` (e.g. `antigravity`, `gyrus`, `databricks`, `docker-in-docker`).
+  * `FEATURE` (Required): Name of feature under `features/src/` (e.g. `antigravity`, `gyrus`, `databricks`, `databricks-mcp`, `docker-in-docker`).
 
 #### Target: `make test-image IMAGE=<name> TAG=<tag> [SUFFIX=dev] [MULTIARCH=1]`
 * **Description:** Builds a container image locally using `scripts/build-image.sh`.
@@ -86,6 +86,8 @@ Below is the configuration matrix for features in `features/src/`:
 | | `skillsPath` | `""` | Target path to compile as `.github/prompts/*.prompt.md`. |
 | `gyrus` | `version` | `latest` | Target release version of the Gyrus Context Plane CLI. |
 | `databricks` | `version` | `latest` | Databricks CLI version to install. |
+| `databricks-mcp` | `databricksCliVersion` | `latest` | Modern Go Databricks CLI (v0.200+) version to install. |
+| | `databricksMcpProxyVersion` | `latest` | `armckinney/databricks-mcp-proxy` Go binary version to install. |
 | `docker-in-docker` | `version` | `latest` | Docker engine version inside container. |
 | | `moby` | `true` | Use Moby open-source engine distribution. |
 | `vscode-customizations` | `settings` | `{}` | JSON overrides to inject into container `.vscode/settings.json`. |
