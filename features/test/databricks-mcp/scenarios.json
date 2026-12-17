@@ -1,0 +1,30 @@
+{
+  "pinned_versions": {
+    "image": "ubuntu:24.04",
+    "features": {
+      "databricks-mcp": {
+        "databricksCliVersion": "1.31.0",
+        "uvVersion": "0.13.17",
+        "preinstallUcMcpProxy": false
+      }
+    }
+  },
+  "preinstall_uc_mcp_proxy": {
+    "image": "ubuntu:24.04",
+    "features": {
+      "databricks-mcp": {
+        "preinstallUcMcpProxy": true
+      }
+    }
+  },
+  "non_root_user": {
+    "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+    "remoteUser": "vscode",
+    "features": {
+      "databricks-mcp": {
+        "preinstallUcMcpProxy": true
+      }
+    }
+  }
+}
+
