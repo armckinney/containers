@@ -24,5 +24,30 @@
   },
   "installsAfter": [
     "ghcr.io/devcontainers/features/common-utils"
-  ]
+  ],
+  "mounts": [
+    {
+      "source": "${localEnv:HOME}/.databrickscfg",
+      "target": "/root/.databrickscfg",
+      "type": "bind"
+    },
+    {
+      "source": "${localEnv:HOME}/.databricks",
+      "target": "/root/.databricks",
+      "type": "bind"
+    }
+  ],
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "remote.portsAttributes": {
+          "8020": {
+            "label": "Databricks OAuth",
+            "onAutoForward": "silent",
+            "requireLocalPort": true
+          }
+        }
+      }
+    }
+  }
 }
